@@ -1,5 +1,7 @@
 package com.example.controller;
 
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.Bean;
 
 /**
  * TODO: You will need to write your own endpoints and handlers for your controller using Spring. The endpoints you will need can be
@@ -9,4 +11,16 @@ package com.example.controller;
  */
 public class SocialMediaController {
 
+
+    @Bean
+    public void register(ApplicationContext ctx) {
+        //return args -> {
+            System.out.println("Let's inspect the beans provided by Spring Boot:");
+            String[] beanNames = ctx.getBeanDefinitionNames();
+            Arrays.sort(beanNames);
+            for (String beanName : beanNames) {
+                System.out.println(beanName);
+            }
+        //};
+    }
 }
