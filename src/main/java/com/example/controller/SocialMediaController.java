@@ -7,8 +7,10 @@ import org.springframework.context.support.AbstractApplicationContext;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -33,23 +35,57 @@ public class SocialMediaController {
 
     //@RequestMapping("/register", method = RequestMethod.POST)
     @PostMapping("/register")
-    public ResponseEntity<Account> register(@RequestBody Account account)
+    public ResponseEntity<Account> register(@RequestBody Account acct)
     {
-        return ResponseEntity.status(200).header("content-type", "application/zip").body(account);
+        try {
+            return ResponseEntity.status(200).header("content-type", "application/zip").body(acct);
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     @GetMapping("/login")//added @ResponseBody in header.
-    public @ResponseBody ResponseEntity<Account> login(@RequestBody Account account){
-        return ResponseEntity.status(200).header("content-type", "application/zip").body(account);
+    public @ResponseBody ResponseEntity<Account> login(@RequestBody Account acct){
+        try {
+            return ResponseEntity.status(200).header("content-type", "application/zip").body(acct);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    @PostMapping("/messages")
+    public @ResponseBody ResponseEntity<Message> createMessage(@RequestBody Message msg)
+    {
+        return null;
+    }
+
+    @GetMapping("/messages")
+    public @ResponseBody ResponseEntity<Message> getAllMessage()
+    {
+        return null;
     }
 
     @GetMapping("messages/{message_id}")
-    public @ResponseBody ResponseEntity<Message> getMessageById(@PathVariable int message_id)
+    public @ResponseBody ResponseEntity<Message> getMessageById(@PathVariable int msg_id)
     {
         MessageService svc = new MessageService();
 
-        return ResponseEntity.status(HttpStatus.ACCEPTED).body(Account);
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(new Message());
     }
+
+    
+    @PatchMapping("messages/{message_id}")
+    public @ResponseBody ResponseEntity<Message> updateMessage(@PathVariable int message_id, @RequestBody Message msg)
+    {
+        return null;
+    }
+
+    @DeleteMapping("messages/{message_id}")
+    public @ResponseBody ResponseEntity<Message> deleteMessage(@PathVariable int message_id)
+    {
+        return null;
+    }
+
 
 
 
@@ -65,7 +101,7 @@ public class SocialMediaController {
 
 
 
-
+/*
     @Bean
     public void register(ApplicationContext ctx) {
         //return args -> {
@@ -77,4 +113,5 @@ public class SocialMediaController {
             }
         //};
     }
+        */
 }
