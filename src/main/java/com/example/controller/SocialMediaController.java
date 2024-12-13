@@ -2,12 +2,20 @@ package com.example.controller;
 
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.ResponseStatus;
 
 import com.example.entity.Account;
+import com.example.entity.Message;
+import com.example.service.MessageService;
 
 /**
  * TODO: You will need to write your own endpoints and handlers for your controller using Spring. The endpoints you will need can be
@@ -18,10 +26,40 @@ import com.example.entity.Account;
 @Controller
 public class SocialMediaController {
 
-    @GetMapping("/register")
-    public ResponseEntity<Account> register(@RequestBody Account account){
+
+    @RequestMapping("/register", method = RequestMethod.POST)
+    public ResponseEntity<Account> register(@RequestBody Account account)
+    {
+
+    }
+
+    @GetMapping("/login")//added @ResponseBody in header.
+    public @ResponseBody ResponseEntity<Account> login(@RequestBody Account account){
         return ResponseEntity.status(200).header("content-type", "application/zip").body(account);
     }
+
+    @GetMapping("messages/{message_id}")
+    public @ResponseBody ResponseEntity<Message> getMessageById(@PathVariable int message_id)
+    {
+        MessageService svc = new MessageService();
+
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(Account);
+    }
+
+
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public String handleResourceNotFoundException(ResourceNotFoundException ex) {
+        return "Resource not found: " + ex.getMessage();
+    }
+
+
+
+
+
+
+
 
     @Bean
     public void register(ApplicationContext ctx) {
