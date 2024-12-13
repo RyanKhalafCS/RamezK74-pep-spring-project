@@ -2,6 +2,12 @@ package com.example.controller;
 
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
+import com.example.entity.Account;
 
 /**
  * TODO: You will need to write your own endpoints and handlers for your controller using Spring. The endpoints you will need can be
@@ -9,8 +15,13 @@ import org.springframework.context.annotation.Bean;
  * where applicable as well as the @ResponseBody and @PathVariable annotations. You should
  * refer to prior mini-project labs and lecture materials for guidance on how a controller may be built.
  */
+@Controller
 public class SocialMediaController {
 
+    @GetMapping("/register")
+    public ResponseEntity<Account> register(@RequestBody Account account){
+        return ResponseEntity.status(200).header("content-type", "application/zip").body(account);
+    }
 
     @Bean
     public void register(ApplicationContext ctx) {
