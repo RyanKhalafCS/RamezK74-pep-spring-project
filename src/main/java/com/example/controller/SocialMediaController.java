@@ -1,5 +1,6 @@
 package com.example.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.context.annotation.Bean;
@@ -31,7 +32,8 @@ import com.example.service.MessageService;
  */
 @Controller
 public class SocialMediaController {
-
+    @Autowired
+    AccountService accountService;
 
     //@RequestMapping("/register", method = RequestMethod.POST)
     @PostMapping("/register")
