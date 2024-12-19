@@ -11,23 +11,22 @@ import com.example.entity.Account;
 @Service
 public class AccountService
 {
-    @Autowired
-    AccountRepository acctRepo;
-
     //@Autowired
-    public AccountService(AccountRepository accountRepository){
-        this.acctRepo = accountRepository;
+    private final AccountRepository accountRepo;
+
+    @Autowired
+    public AccountService(AccountRepository accountRepo){
+        this.accountRepo = accountRepo;
     }
 
     
     //
     public Account register(Account account)
     {//JUST USE APPLICATIONCONTEXT
-        AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(AccountConfig.class);
-        AccountService svc = (AccountService) context.getBean(AccountService.class); //javaContext.getBean(acc.class); NO CAST?
-
-        context.close();
-        return null;
+        //AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(AccountConfig.class);
+        //AccountService svc = (AccountService) context.getBean(AccountService.class); //javaContext.getBean(acc.class); NO CAST?
+        //context.close();
+        return accountRepo.save(account);
     }
 
     public Account login(Account account)

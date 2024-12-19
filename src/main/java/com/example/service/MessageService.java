@@ -5,10 +5,17 @@ import org.springframework.stereotype.Service;
 
 import com.example.config.AccountConfig;
 import com.example.entity.Message;
+import com.example.repository.MessageRepository;
 
 @Service
 public class MessageService {
 
+    private final MessageRepository messageRepo;
+
+    public MessageService(MessageRepository messageRepo)
+    {
+        this.messageRepo = messageRepo;
+    }
 
 
     public Message createNewMessage(Message account)

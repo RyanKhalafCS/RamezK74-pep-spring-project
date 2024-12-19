@@ -19,10 +19,15 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
+import com.example.config.AccountConfig;
 import com.example.entity.Account;
 import com.example.entity.Message;
 import com.example.service.AccountService;
 import com.example.service.MessageService;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.mysql.cj.Messages;
+
+import javafx.application.Application;
 
 /**
  * TODO: You will need to write your own endpoints and handlers for your controller using Spring. The endpoints you will need can be
@@ -31,18 +36,37 @@ import com.example.service.MessageService;
  * refer to prior mini-project labs and lecture materials for guidance on how a controller may be built.
  */
 @Controller
+//@ResponseBody //Enables returning of standard objects rather than HTTP. The standard objects will then be serialized into the http body
+//@RequestMapping("/api/users")
 public class SocialMediaController {
-    @Autowired
+    //@Autowired
     AccountService accountService;
 
-    //@RequestMapping("/register", method = RequestMethod.POST)
+    //@Autowired//MOVE THESE?
+    MessageService messageService;
+
+    //@Autowired//?
+    public SocialMediaController(AccountService accountService, MessageService messageService)
+    {
+        AnnotationConfigApplicationContext ctx = new AnnotationConfigApplicationContext(AccountConfig.class);
+        this.accountService = (AccountService) ctx.getBean(AccountService.class);//accountService;
+        this.messageService = (MessageService) ctx.getBean(MessageService.class);//messageService;
+        
+        //ctx.close();//close in bean destructor
+    }
+
+
     @PostMapping("/register")
     public ResponseEntity<Account> register(@RequestBody Account acct)
     {
         try {
-            return ResponseEntity.status(200).header("content-type", "application/zip").body(acct);
+            //try getUsername from db. If success, return 409 error (duplicate username).
+            Account newUser = accountService.register(acct);
+            if(newUser == null)
+                throw new Exception();
+            return ResponseEntity.status(200).body(newUser); //.status(HttpStatus.ACCEPTED).header("content-type", "application/zip")
         } catch (Exception e) {
-            return null;
+            return ResponseEntity.status(400).body(null);
         }
     }
 
@@ -70,7 +94,6 @@ public class SocialMediaController {
     @GetMapping("messages/{message_id}")
     public @ResponseBody ResponseEntity<Message> getMessageById(@PathVariable int msg_id)
     {
-        MessageService svc = new MessageService();
 
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(new Message());
     }
@@ -90,12 +113,12 @@ public class SocialMediaController {
 
 
 
-
+/*
     @ExceptionHandler(ResourceNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public String handleResourceNotFoundException(ResourceNotFoundException ex) {
         return "Resource not found: " + ex.getMessage();
-    }
+    }*/
 
 
 
