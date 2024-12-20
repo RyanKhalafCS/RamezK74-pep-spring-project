@@ -1,5 +1,7 @@
 package com.example.controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
@@ -19,7 +21,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
-import com.example.config.AccountConfig;
 import com.example.entity.Account;
 import com.example.entity.Message;
 import com.example.exception.DuplicateUserException;
@@ -101,32 +102,44 @@ public class SocialMediaController {
     }
 
     @GetMapping("/messages")
-    public ResponseEntity<Message> getAllMessage()
+    public ResponseEntity<List<Message>> getAllMessage()
     {
-        return null;
+        List<Message> msgs = messageService.getAllMessages();
+        return ResponseEntity.status(200).body(msgs);
     }
 
-    @GetMapping("messages/{message_id}")
-    public ResponseEntity<Message> getMessageById(@PathVariable int msg_id)
+    @GetMapping("/messages/{message_id}")
+    public ResponseEntity<Message> getMessageById(@PathVariable int msgId)
     {
-        Account msg = messageService.getMessageById(msg_id);
-        return ResponseEntity.status(HttpStatus.ACCEPTED).body(new Message());
+        Message msg = messageService.getMessageById(msgId);
+        return ResponseEntity.status(200).body(msg);//ResponseEntity.status(HttpStatus.ACCEPTED).body(new Message());
     }
 
     
-    @PatchMapping("messages/{message_id}")
-    public ResponseEntity<Message> updateMessage(@PathVariable int message_id, @RequestBody Message msg)
+    @PatchMapping("/messages/{message_id}")
+    public ResponseEntity<Message> updateMessage(@PathVariable int msgId, @RequestBody Message msg)
     {
         return null;
     }
 
-    @DeleteMapping("messages/{message_id}")
-    public ResponseEntity<Message> deleteMessage(@PathVariable int message_id)
+    @DeleteMapping("/messages/{message_id}")
+    public ResponseEntity<Message> deleteMessage(@PathVariable int msgId)
     {
         return null;
     }
 
-
+    @GetMapping("/accounts/{account_id}/messages")
+    public ResponseEntity<List<Message>> getMessagesByUser(@PathVariable int acctId)
+    {
+        try {
+            List<Message> msgs = messageService.getMessagesByAccountId(acctId);
+            if(msgs == null)
+                throw new Exception();
+            return ResponseEntity.status(200).body(msgs);
+        } catch (Exception e) {
+            return ResponseEntity.status(200).body(null);
+        }
+    }
 
 /*
     @ExceptionHandler(ResourceNotFoundException.class)

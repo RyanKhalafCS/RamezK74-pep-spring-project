@@ -7,7 +7,6 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
 import org.springframework.stereotype.Service;
 
 import com.example.repository.AccountRepository;
-import com.example.config.AccountConfig;
 import com.example.entity.Account;
 
 @Service
