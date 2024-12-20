@@ -20,7 +20,7 @@ public class AccountService
 
     public Account getAccountByUsername(String username)
     {
-        return null;//accountRepo.fin
+        return accountRepo.getAccountByUsername(username).get();
     }
     //
     public Account register(Account account)

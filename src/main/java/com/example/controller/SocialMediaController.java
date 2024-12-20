@@ -67,6 +67,8 @@ public class SocialMediaController {
         try {
             //try getUsername from db. If success, return 409 error (duplicate username).
             Account newUser = accountService.getAccountByUsername(acct.getUsername());
+            if(newUser != null)
+                throw new Exception();
             newUser = accountService.register(acct);
             if(newUser == null)
                 throw new Exception();
