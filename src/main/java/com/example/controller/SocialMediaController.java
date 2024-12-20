@@ -22,6 +22,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import com.example.config.AccountConfig;
 import com.example.entity.Account;
 import com.example.entity.Message;
+import com.example.exception.DuplicateUserException;
 import com.example.service.AccountService;
 import com.example.service.MessageService;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -64,15 +65,17 @@ public class SocialMediaController {
     @PostMapping("/register")
     public ResponseEntity<Account> register(@RequestBody Account acct)
     {
-        try {
-            //try getUsername from db. If success, return 409 error (duplicate username).
+        try
+        {
             Account newUser = accountService.getAccountByUsername(acct.getUsername());
             if(newUser != null)
-                throw new Exception();
+                throw new DuplicateUserException();
             newUser = accountService.register(acct);
             if(newUser == null)
                 throw new Exception();
             return ResponseEntity.status(200).body(newUser); //.status(HttpStatus.ACCEPTED).header("content-type", "application/zip")
+        } catch (DuplicateUserException d) {
+            return ResponseEntity.status(409).body(null);
         } catch (Exception e) {
             return ResponseEntity.status(400).body(null);
         }
@@ -81,7 +84,8 @@ public class SocialMediaController {
     @GetMapping("/login")//added @ResponseBody in header.
     public @ResponseBody ResponseEntity<Account> login(@RequestBody Account acct){
         try {
-            return ResponseEntity.status(200).header("content-type", "application/zip").body(acct);
+            Account user = accountService.login(acct);
+            return ResponseEntity.status(200).body(user);              //header("content-type", "application/zip").body(acct);
         } catch (Exception e) {
             return null;
         }
