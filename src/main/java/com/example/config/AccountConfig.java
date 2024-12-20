@@ -33,11 +33,13 @@ public class AccountConfig {//implements InitializingBean, DisposableBean {
     }
 
 
-    /*@Bean (value = "singleton")
+    /*
+    @Bean (value = "singleton")
     public SocialMediaController socialMediaController(AccountService accountService, MessageService messageService)
     {
         return new SocialMediaController(accountService, messageService);
-    } */
+    }
+     */
 
 
     @Bean (value = "singleton")

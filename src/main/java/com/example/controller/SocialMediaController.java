@@ -54,7 +54,10 @@ public class SocialMediaController {
         this.messageService = (MessageService) ctx.getBean(MessageService.class);//messageService;
         
         ctx.close();//close in bean destructor
+        
          */
+        this.accountService = accountService;
+        this.messageService = messageService;
     }
 
 
@@ -63,7 +66,8 @@ public class SocialMediaController {
     {
         try {
             //try getUsername from db. If success, return 409 error (duplicate username).
-            Account newUser = accountService.register(acct);
+            Account newUser = accountService.getAccountByUsername(acct.getUsername());
+            newUser = accountService.register(acct);
             if(newUser == null)
                 throw new Exception();
             return ResponseEntity.status(200).body(newUser); //.status(HttpStatus.ACCEPTED).header("content-type", "application/zip")

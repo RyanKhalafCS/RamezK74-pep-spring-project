@@ -11,15 +11,17 @@ import com.example.entity.Account;
 @Service
 public class AccountService
 {
-    //@Autowired
     private final AccountRepository accountRepo;
 
-    @Autowired
+    //@Autowired
     public AccountService(AccountRepository accountRepo){
         this.accountRepo = accountRepo;
     }
 
-    
+    public Account getAccountByUsername(String username)
+    {
+        return accountRepo.fin
+    }
     //
     public Account register(Account account)
     {//JUST USE APPLICATIONCONTEXT
