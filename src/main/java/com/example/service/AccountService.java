@@ -24,9 +24,7 @@ public class AccountService
     {
         Optional<Account> optAccount = accountRepo.getAccountByUsername(username);
         if(optAccount.isPresent())
-        {
             return optAccount.get();
-        }
         return null;
     }
     //
@@ -40,12 +38,15 @@ public class AccountService
 
     public Account login(Account account)
     {
-        Optional<Account> optAccount = accountRepo.getAccountByUsernameAndPassword(account);
+        /*
+        Optional<Account> optAccount = accountRepo.findAccountByUsernameAndPassword(account);
         if(optAccount.isPresent())
         {
             return optAccount.get();
         }
         return null;
+         */
+        return accountRepo.findAccountByUsernameAndPassword(account.getUsername(), account.getPassword());
     }
     
 }

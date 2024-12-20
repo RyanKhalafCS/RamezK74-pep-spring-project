@@ -71,8 +71,8 @@ public class SocialMediaController {
             if(newUser != null)
                 throw new DuplicateUserException();
             newUser = accountService.register(acct);
-            if(newUser == null)
-                throw new Exception();
+            //if(newUser == null)
+            //    throw new Exception();
             return ResponseEntity.status(200).body(newUser); //.status(HttpStatus.ACCEPTED).header("content-type", "application/zip")
         } catch (DuplicateUserException d) {
             return ResponseEntity.status(409).body(null);
@@ -81,44 +81,47 @@ public class SocialMediaController {
         }
     }
 
-    @GetMapping("/login")//added @ResponseBody in header.
-    public @ResponseBody ResponseEntity<Account> login(@RequestBody Account acct){
+    @PostMapping("/login")//added @ResponseBody in header.
+    //@ResponseBody //typically used on a class level
+    public /*@ResponseBody*/ ResponseEntity<Account> login(@RequestBody Account acct){
         try {
             Account user = accountService.login(acct);
+            if(user == null)
+                throw new Exception();
             return ResponseEntity.status(200).body(user);              //header("content-type", "application/zip").body(acct);
         } catch (Exception e) {
-            return null;
+            return ResponseEntity.status(401).body(null);
         }
     }
 
     @PostMapping("/messages")
-    public @ResponseBody ResponseEntity<Message> createMessage(@RequestBody Message msg)
+    public ResponseEntity<Message> createMessage(@RequestBody Message msg)
     {
         return null;
     }
 
     @GetMapping("/messages")
-    public @ResponseBody ResponseEntity<Message> getAllMessage()
+    public ResponseEntity<Message> getAllMessage()
     {
         return null;
     }
 
     @GetMapping("messages/{message_id}")
-    public @ResponseBody ResponseEntity<Message> getMessageById(@PathVariable int msg_id)
+    public ResponseEntity<Message> getMessageById(@PathVariable int msg_id)
     {
-
+        Account msg = messageService.getMessageById(msg_id);
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(new Message());
     }
 
     
     @PatchMapping("messages/{message_id}")
-    public @ResponseBody ResponseEntity<Message> updateMessage(@PathVariable int message_id, @RequestBody Message msg)
+    public ResponseEntity<Message> updateMessage(@PathVariable int message_id, @RequestBody Message msg)
     {
         return null;
     }
 
     @DeleteMapping("messages/{message_id}")
-    public @ResponseBody ResponseEntity<Message> deleteMessage(@PathVariable int message_id)
+    public ResponseEntity<Message> deleteMessage(@PathVariable int message_id)
     {
         return null;
     }

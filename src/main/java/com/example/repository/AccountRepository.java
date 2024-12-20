@@ -16,4 +16,5 @@ public interface AccountRepository extends JpaRepository<Account, Long> {
     @Query("From Account WHERE username = :nameVar")
     Optional<Account> getAccountByUsername(@Param("nameVar") String name);
 
+    public Account findAccountByUsernameAndPassword(String username, String password);
 }
