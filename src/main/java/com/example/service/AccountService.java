@@ -13,14 +13,14 @@ public class AccountService
 {
     private final AccountRepository accountRepo;
 
-    //@Autowired
+    @Autowired
     public AccountService(AccountRepository accountRepo){
         this.accountRepo = accountRepo;
     }
 
     public Account getAccountByUsername(String username)
     {
-        return accountRepo.fin
+        return null;//accountRepo.fin
     }
     //
     public Account register(Account account)

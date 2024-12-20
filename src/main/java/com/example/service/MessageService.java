@@ -1,5 +1,6 @@
 package com.example.service;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.stereotype.Service;
 
@@ -12,6 +13,7 @@ public class MessageService {
 
     private final MessageRepository messageRepo;
 
+    @Autowired
     public MessageService(MessageRepository messageRepo)
     {
         this.messageRepo = messageRepo;

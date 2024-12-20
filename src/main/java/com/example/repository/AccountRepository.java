@@ -8,12 +8,7 @@ import com.example.entity.Account;
 
 @Repository
 public interface AccountRepository extends JpaRepository<Account, Long> {
-/*
-    public AccountRepository()
-    {
-    }
-    */
 
-    @Query("SELECT")
+    //@Query("SELECT")
 
 }
