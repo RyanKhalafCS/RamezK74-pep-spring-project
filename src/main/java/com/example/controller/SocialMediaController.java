@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.entity.Account;
@@ -21,8 +20,8 @@ import com.example.service.MessageService;
 
 @RestController //CONTAINS BOTH @Controller AND @ResponseBody.
 public class SocialMediaController {
-    AccountService accountService;
-    MessageService messageService;
+    private final AccountService accountService;
+    private final MessageService messageService;
 
     public SocialMediaController(AccountService accountService, MessageService messageService)
     {
@@ -129,9 +128,9 @@ public class SocialMediaController {
     public ResponseEntity<Integer> deleteMessage(@PathVariable int msgId)
     {
         try {
-            final int ZERO = 0;
+            final int NO_CHANGES = 0;
             int rowsUpdated = messageService.deleteMessage(msgId);
-            if(rowsUpdated == ZERO)
+            if(rowsUpdated == NO_CHANGES)
                 throw new Exception();
             return ResponseEntity.status(200).body(rowsUpdated);
         } catch (Exception e) {

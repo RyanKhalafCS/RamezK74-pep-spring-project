@@ -12,8 +12,8 @@ import com.example.repository.MessageRepository;
 
 @Service
 public class MessageService {
-    final int MIN_LENGTH = 1;
-    final int MAX_LENGTH = 255;
+    private final int MIN_LENGTH = 1;
+    private final int MAX_LENGTH = 255;
 
     private final MessageRepository messageRepo;
     private final AccountRepository accountRepo;
