@@ -48,11 +48,13 @@ public class SocialMediaController {
     //@Autowired//?
     public SocialMediaController(AccountService accountService, MessageService messageService)
     {
+        /*
         AnnotationConfigApplicationContext ctx = new AnnotationConfigApplicationContext(AccountConfig.class);
         this.accountService = (AccountService) ctx.getBean(AccountService.class);//accountService;
         this.messageService = (MessageService) ctx.getBean(MessageService.class);//messageService;
         
-        //ctx.close();//close in bean destructor
+        ctx.close();//close in bean destructor
+         */
     }
 
 

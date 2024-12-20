@@ -3,6 +3,7 @@ package com.example.config;
 import org.springframework.beans.factory.DisposableBean;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Scope;
 
@@ -15,8 +16,8 @@ import com.example.service.AccountService;
 import com.example.service.MessageService;
 
 @Configuration
-//@ComponentScan(basePackages = "com.example")
-public class AccountConfig implements InitializingBean, DisposableBean {
+@ComponentScan(basePackages = "com.example")
+public class AccountConfig {//implements InitializingBean, DisposableBean {
     
     @Bean (value = "request")// , initMethod = "init", destroyMethod = "destroy"
     public Account account()
@@ -66,6 +67,7 @@ public class AccountConfig implements InitializingBean, DisposableBean {
         return new MessageRepository();
     }
 */
+    /*
     @Override
     public void destroy() throws Exception {
         throw new UnsupportedOperationException("Unimplemented method 'destroy'");
@@ -75,4 +77,5 @@ public class AccountConfig implements InitializingBean, DisposableBean {
     public void afterPropertiesSet() throws Exception {
         throw new UnsupportedOperationException("Unimplemented method 'afterPropertiesSet'");
     }
+     */
 }
