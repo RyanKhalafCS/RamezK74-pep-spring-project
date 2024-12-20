@@ -38,26 +38,14 @@ import javafx.application.Application;
  * refer to prior mini-project labs and lecture materials for guidance on how a controller may be built.
  */
 @Controller
-//@ResponseBody //Enables returning of standard objects rather than HTTP. The standard objects will then be serialized into the http body
+@ResponseBody //Enables returning of standard objects rather than HTTP. The standard objects will then be serialized into the http body
 //@RequestMapping("/api/users")
 public class SocialMediaController {
-    //@Autowired
     AccountService accountService;
-
-    //@Autowired//MOVE THESE?
     MessageService messageService;
 
-    //@Autowired//?
     public SocialMediaController(AccountService accountService, MessageService messageService)
     {
-        /*
-        AnnotationConfigApplicationContext ctx = new AnnotationConfigApplicationContext(AccountConfig.class);
-        this.accountService = (AccountService) ctx.getBean(AccountService.class);//accountService;
-        this.messageService = (MessageService) ctx.getBean(MessageService.class);//messageService;
-        
-        ctx.close();//close in bean destructor
-        
-         */
         this.accountService = accountService;
         this.messageService = messageService;
     }
@@ -98,7 +86,14 @@ public class SocialMediaController {
     @PostMapping("/messages")
     public ResponseEntity<Message> createMessage(@RequestBody Message msg)
     {
-        return null;
+        try {
+            Message newMsg = messageService.createNewMessage(msg);
+            if (newMsg == null)
+                throw new Exception();
+            return ResponseEntity.status(200).body(newMsg);
+        } catch (Exception e) {
+            return ResponseEntity.status(400).body(null);
+        }
     }
 
     @GetMapping("/messages")
@@ -108,30 +103,52 @@ public class SocialMediaController {
         return ResponseEntity.status(200).body(msgs);
     }
 
-    @GetMapping("/messages/{message_id}")
-    public ResponseEntity<Message> getMessageById(@PathVariable int msgId)
+    /*
+     * 
+     */
+    @GetMapping("/messages/{msgId}")
+    public @ResponseBody ResponseEntity<Message> getMessageById(@PathVariable int msgId)
     {
         Message msg = messageService.getMessageById(msgId);
         return ResponseEntity.status(200).body(msg);//ResponseEntity.status(HttpStatus.ACCEPTED).body(new Message());
     }
 
     
-    @PatchMapping("/messages/{message_id}")
-    public ResponseEntity<Message> updateMessage(@PathVariable int msgId, @RequestBody Message msg)
-    {
-        return null;
-    }
-
-    @DeleteMapping("/messages/{message_id}")
-    public ResponseEntity<Message> deleteMessage(@PathVariable int msgId)
-    {
-        return null;
-    }
-
-    @GetMapping("/accounts/{account_id}/messages")
-    public ResponseEntity<List<Message>> getMessagesByUser(@PathVariable int acctId)
+    @PatchMapping("/messages/{msgId}")
+    public ResponseEntity<Integer> updateMessage(@PathVariable int msgId, @RequestBody String txt)
     {
         try {
+            final int UPDATE_SUCCESS = 1;
+            final int HEAD_OFFSET = 17;
+            final int TAIL_OFFSET = 2;
+            String str = txt.substring(HEAD_OFFSET, txt.length()-TAIL_OFFSET);
+            int rowsUpdated = messageService.updateMessage(msgId, str);
+            if(rowsUpdated != UPDATE_SUCCESS)
+                throw new Exception();
+            return ResponseEntity.status(200).body(rowsUpdated);
+        } catch (Exception e) {
+            return ResponseEntity.status(400).body(null);
+        }
+    }
+
+    @DeleteMapping("/messages/{msgId}")
+    public ResponseEntity<Integer> deleteMessage(@PathVariable int msgId)
+    {
+        try {
+            final int ZERO = 0;
+            int rowsUpdated = messageService.deleteMessage(msgId);
+            if(rowsUpdated == ZERO)
+                throw new Exception();
+            return ResponseEntity.status(200).body(rowsUpdated);
+        } catch (Exception e) {
+            return ResponseEntity.status(200).body(null);
+        }
+    }
+
+    @GetMapping("/accounts/{acctId}/messages")
+    public ResponseEntity<List<Message>> getMessagesByUser(@PathVariable int acctId)
+    {
+        try {//DO LIKE GETMSGBYID?
             List<Message> msgs = messageService.getMessagesByAccountId(acctId);
             if(msgs == null)
                 throw new Exception();
